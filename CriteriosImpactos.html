@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Criterios de Probabilidad e Impacto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="Logo DigoN" class="logo">
+            <h1>🍯 DigoN - Criterios de Probabilidad e Impacto</h1>
+            <p class="subtitle">📊 Guía para la Evaluación de Riesgos</p>
+        </header>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-btn">Dashboard</a>
+            <a href="Riesgos.html" class="nav-btn">Riesgos</a>
+            <a href="TabEvaluacion.html" class="nav-btn">Evaluación</a>
+            <a href="clasificacionControles.html" class="nav-btn">Controles</a>
+            <a href="CriteriosImpactos.html" class="nav-btn">Criterios</a>
+            <a href="MatrizFinal.html" class="nav-btn">Matriz Final</a>
+        </nav>
+
+        <!-- Descripción de Valoración -->
+        <section class="form-section">
+            <h2>🎨 Descripción de la Valoración</h2>
+            <div class="valoracion-container">
+                <div class="valoracion-card">
+                    <h3>Descripción de la Valoración de Riesgos</h3>
+                    <table class="valoracion-table">
+                        <thead>
+                            <tr>
+                                <th>Color</th>
+                                <th>Importancia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="valoracion-verde">
+                                <td><strong>VERDE</strong></td>
+                                <td>IMPORTANCIA BAJA</td>
+                            </tr>
+                            <tr class="valoracion-amarillo">
+                                <td><strong>AMARILLO</strong></td>
+                                <td>IMPORTANCIA MEDIA</td>
+                            </tr>
+                            <tr class="valoracion-rojo">
+                                <td><strong>ROJO</strong></td>
+                                <td>IMPORTANCIA ALTA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="valoracion-card">
+                    <h3>Descripción de la Valoración de Oportunidades</h3>
+                    <table class="valoracion-table">
+                        <thead>
+                            <tr>
+                                <th>Color</th>
+                                <th>Importancia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="valoracion-gris">
+                                <td><strong>GRIS</strong></td>
+                                <td>IMPORTANCIA BAJA</td>
+                            </tr>
+                            <tr class="valoracion-azul">
+                                <td><strong>AZUL</strong></td>
+                                <td>IMPORTANCIA MEDIA</td>
+                            </tr>
+                            <tr class="valoracion-naranja">
+                                <td><strong>NARANJA</strong></td>
+                                <td>IMPORTANCIA ALTA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matrices de Valoración -->
+        <section class="form-section">
+            <h2>📊 Matrices de Valoración</h2>
+            <div class="alert alert-info">
+                <strong>ℹ️ Uso de las Matrices:</strong> Estas matrices se utilizan automáticamente en el sistema para calcular 
+                el nivel de riesgo o importancia de oportunidad. Cuando evalúa un riesgo/oportunidad, el sistema busca el valor 
+                correspondiente en la matriz según la probabilidad e impacto seleccionados.
+                <br><br>
+                <strong>Ejemplo:</strong> Si evalúa un riesgo con Probabilidad=3 e Impacto=2, el sistema buscará en la matriz 
+                de riesgos y encontrará el valor 6 (Importancia Media - Amarillo).
+            </div>
+            <div class="matrices-valoracion">
+                <div class="matriz-valoracion-card">
+                    <h3>Valoración del Riesgo</h3>
+                    <table class="matriz-valoracion-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="diagonal-cell">
+                                    <div class="diagonal-content">
+                                        <span class="diagonal-top">P</span>
+                                        <span class="diagonal-bottom">I</span>
+                                    </div>
+                                </th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>1</th>
+                                <td class="val-verde">1</td>
+                                <td class="val-verde">2</td>
+                                <td class="val-verde">3</td>
+                            </tr>
+                            <tr>
+                                <th>3</th>
+                                <td class="val-verde">3</td>
+                                <td class="val-amarillo">6</td>
+                                <td class="val-amarillo">9</td>
+                            </tr>
+                            <tr>
+                                <th>5</th>
+                                <td class="val-amarillo">5</td>
+                                <td class="val-rojo">10</td>
+                                <td class="val-rojo">15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="matriz-valoracion-card">
+                    <h3>Valoración de Oportunidad</h3>
+                    <table class="matriz-valoracion-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="diagonal-cell">
+                                    <div class="diagonal-content">
+                                        <span class="diagonal-top">P</span>
+                                        <span class="diagonal-bottom">I</span>
+                                    </div>
+                                </th>
+                                <th>1</th>
+                                <th>3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>3</th>
+                                <td class="val-gris">3</td>
+                                <td class="val-azul">9</td>
+                            </tr>
+                            <tr>
+                                <th>5</th>
+                                <td class="val-azul">5</td>
+                                <td class="val-naranja">15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Criterios de Probabilidad</h2>
+            <div class="info-box">
+                <strong>Definición:</strong> La probabilidad es la posibilidad de que un evento de riesgo ocurra dentro de un período de tiempo determinado.
+            </div>
+            
+            <div id="criteriosProbabilidadContainer" class="criteria-grid"></div>
+
+            <h3>Factores a Considerar para Evaluar la Probabilidad</h3>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <h3>📈 Historial</h3>
+                    <p>¿Ha ocurrido este riesgo anteriormente en la organización o en organizaciones similares?</p>
+                    <ul>
+                        <li>Frecuencia histórica</li>
+                        <li>Tendencias observadas</li>
+                        <li>Datos estadísticos</li>
+                    </ul>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🔍 Condiciones Actuales</h3>
+                    <p>¿Existen condiciones que favorezcan la ocurrencia del riesgo?</p>
+                    <ul>
+                        <li>Estado de los controles</li>
+                        <li>Recursos disponibles</li>
+                        <li>Competencia del personal</li>
+                    </ul>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🌍 Factores Externos</h3>
+                    <p>¿Hay factores externos que aumenten la probabilidad?</p>
+                    <ul>
+                        <li>Cambios regulatorios</li>
+                        <li>Condiciones del mercado</li>
+                        <li>Factores ambientales</li>
+                    </ul>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>👥 Opinión de Expertos</h3>
+                    <p>¿Qué opinan los expertos sobre la probabilidad?</p>
+                    <ul>
+                        <li>Experiencia del equipo</li>
+                        <li>Consultas a especialistas</li>
+                        <li>Benchmarking</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Criterios de Impacto</h2>
+            <div class="info-box">
+                <strong>Definición:</strong> El impacto es la magnitud de las consecuencias que tendría la materialización del riesgo sobre los objetivos de la organización.
+            </div>
+            
+            <div id="criteriosImpactoContainer" class="criteria-grid"></div>
+
+            <h3>Dimensiones del Impacto</h3>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <h3>💰 Impacto Financiero</h3>
+                    <p><strong>Nivel 1:</strong> Pérdidas < $10,000</p>
+                    <p><strong>Nivel 2:</strong> Pérdidas $10,000 - $50,000</p>
+                    <p><strong>Nivel 3:</strong> Pérdidas $50,000 - $200,000</p>
+                    <p><strong>Nivel 4:</strong> Pérdidas $200,000 - $1,000,000</p>
+                    <p><strong>Nivel 5:</strong> Pérdidas > $1,000,000</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>⏱️ Impacto Operacional</h3>
+                    <p><strong>Nivel 1:</strong> Interrupción < 1 hora</p>
+                    <p><strong>Nivel 2:</strong> Interrupción 1-8 horas</p>
+                    <p><strong>Nivel 3:</strong> Interrupción 1-3 días</p>
+                    <p><strong>Nivel 4:</strong> Interrupción 3-7 días</p>
+                    <p><strong>Nivel 5:</strong> Interrupción > 7 días</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🏢 Impacto Reputacional</h3>
+                    <p><strong>Nivel 1:</strong> Sin impacto en la imagen</p>
+                    <p><strong>Nivel 2:</strong> Impacto local menor</p>
+                    <p><strong>Nivel 3:</strong> Cobertura mediática local</p>
+                    <p><strong>Nivel 4:</strong> Cobertura mediática nacional</p>
+                    <p><strong>Nivel 5:</strong> Crisis reputacional grave</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>⚖️ Impacto Legal/Regulatorio</h3>
+                    <p><strong>Nivel 1:</strong> Sin consecuencias legales</p>
+                    <p><strong>Nivel 2:</strong> Advertencias menores</p>
+                    <p><strong>Nivel 3:</strong> Multas o sanciones moderadas</p>
+                    <p><strong>Nivel 4:</strong> Multas significativas o demandas</p>
+                    <p><strong>Nivel 5:</strong> Cierre de operaciones o penas graves</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>👥 Impacto en Personas</h3>
+                    <p><strong>Nivel 1:</strong> Sin lesiones</p>
+                    <p><strong>Nivel 2:</strong> Lesiones menores (primeros auxilios)</p>
+                    <p><strong>Nivel 3:</strong> Lesiones que requieren atención médica</p>
+                    <p><strong>Nivel 4:</strong> Lesiones graves o incapacidad</p>
+                    <p><strong>Nivel 5:</strong> Fatalidades o lesiones permanentes</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🌱 Impacto Ambiental</h3>
+                    <p><strong>Nivel 1:</strong> Sin impacto ambiental</p>
+                    <p><strong>Nivel 2:</strong> Impacto menor y reversible</p>
+                    <p><strong>Nivel 3:</strong> Impacto moderado, requiere remediación</p>
+                    <p><strong>Nivel 4:</strong> Impacto significativo en el ecosistema</p>
+                    <p><strong>Nivel 5:</strong> Daño ambiental irreversible</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Matriz de Riesgo - Interpretación</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nivel de Riesgo</th>
+                        <th>Valor</th>
+                        <th>Color</th>
+                        <th>Acción Requerida</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="risk-level-bajo">BAJO</span></td>
+                        <td>1 - 4</td>
+                        <td style="background: #d5f4e6;">Verde</td>
+                        <td>Aceptable. Monitorear periódicamente. No requiere acción inmediata.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="risk-level-medio">MEDIO</span></td>
+                        <td>5 - 9</td>
+                        <td style="background: #fef5e7;">Amarillo</td>
+                        <td>Tolerable. Implementar controles adicionales. Revisar trimestralmente.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="risk-level-alto">ALTO</span></td>
+                        <td>10 - 16</td>
+                        <td style="background: #fadbd8;">Naranja</td>
+                        <td>Significativo. Requiere plan de acción inmediato. Revisar mensualmente.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="risk-level-extremo">EXTREMO</span></td>
+                        <td>17 - 25</td>
+                        <td style="background: #f1948a;">Rojo</td>
+                        <td>Inaceptable. Acción inmediata obligatoria. Puede requerir detener actividades.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="form-section">
+            <h2>Metodología de Evaluación</h2>
+            <div class="criteria-card">
+                <h3>Pasos para Evaluar un Riesgo</h3>
+                <ol style="line-height: 2;">
+                    <li><strong>Identificar el riesgo:</strong> Describir claramente el evento de riesgo.</li>
+                    <li><strong>Analizar causas:</strong> Determinar qué puede originar el riesgo.</li>
+                    <li><strong>Analizar consecuencias:</strong> Identificar los impactos potenciales.</li>
+                    <li><strong>Evaluar probabilidad:</strong> Usar los criterios definidos (1-5).</li>
+                    <li><strong>Evaluar impacto:</strong> Considerar todas las dimensiones (1-5).</li>
+                    <li><strong>Calcular nivel de riesgo:</strong> Probabilidad × Impacto.</li>
+                    <li><strong>Clasificar el riesgo:</strong> Bajo, Medio, Alto o Extremo.</li>
+                    <li><strong>Definir tratamiento:</strong> Según el nivel de riesgo.</li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="alert alert-warning">
+            <strong>💡 Recomendación:</strong> La evaluación de riesgos debe realizarse con la participación de personal con conocimiento del proceso. 
+            Se recomienda formar un equipo multidisciplinario para obtener una evaluación más precisa.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        initializeData();
+        mostrarCriteriosProbabilidad();
+        mostrarCriteriosImpacto();
+    </script>
+</body>
+</html>

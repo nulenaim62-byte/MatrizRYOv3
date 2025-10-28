@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Matriz Final de Riesgos y Oportunidades</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería SheetJS para exportar a Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="Logo DigoN" class="logo">
+            <h1>🍯 DigoN - Matriz Final de Riesgos y Oportunidades</h1>
+            <p class="subtitle">🛡️ Etapa 8: Matriz Completa Integrada</p>
+        </header>
+
+        <nav class="navigation">
+            <a href="Riesgos.html" class="nav-btn">Riesgos</a>
+            <a href="TabEvaluacion.html" class="nav-btn">Evaluación</a>
+            <a href="clasificacionControles.html" class="nav-btn">Controles</a>
+            <a href="criteriosControles.html" class="nav-btn">Criterios Controles</a>
+            <a href="CriteriosImpactos.html" class="nav-btn">Criterios Impacto</a>
+            <a href="MatrizFinal.html" class="nav-btn">Matriz Final</a>
+            <a href="index.html" class="nav-btn">Dashboard</a>
+        </nav>
+
+        <!-- Información de la Organización -->
+        <section class="info-organizacion">
+            <div class="org-header">
+                <h2>🍯 Información de DigoN</h2>
+            </div>
+            <div class="org-content">
+                <div class="org-item">
+                    <strong>Organización:</strong>
+                    <span id="displayNombreOrg">No especificado</span>
+                </div>
+                <div class="org-item">
+                    <strong>Sector:</strong>
+                    <span id="displaySectorOrg">No especificado</span>
+                </div>
+                <div class="org-item">
+                    <strong>Responsable:</strong>
+                    <span id="displayResponsableOrg">No especificado</span>
+                </div>
+                <div class="org-item">
+                    <strong>Fecha de Elaboración:</strong>
+                    <span id="displayFecha"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumen Ejecutivo -->
+        <section class="resumen-ejecutivo">
+            <h2>📊 Resumen Ejecutivo</h2>
+            <div class="resumen-grid">
+                <div class="resumen-card">
+                    <div class="resumen-number" id="resumenProcesos">0</div>
+                    <div class="resumen-label">Procesos Analizados</div>
+                </div>
+                <div class="resumen-card">
+                    <div class="resumen-number" id="resumenRiesgos">0</div>
+                    <div class="resumen-label">Riesgos Identificados</div>
+                </div>
+                <div class="resumen-card">
+                    <div class="resumen-number" id="resumenOportunidades">0</div>
+                    <div class="resumen-label">Oportunidades</div>
+                </div>
+                <div class="resumen-card">
+                    <div class="resumen-number" id="resumenControles">0</div>
+                    <div class="resumen-label">Controles Implementados</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matriz Completa -->
+        <section class="matriz-section">
+            <h2>🎯 Matriz Integrada de Riesgos y Oportunidades</h2>
+            <div class="info-box">
+                <strong>Nota:</strong> Esta matriz integra todas las etapas del proceso de gestión de riesgos: 
+                identificación, análisis, evaluación, controles y riesgo residual.
+            </div>
+            <div id="matrizCompletaContainer"></div>
+        </section>
+
+        <!-- Matriz de Calor -->
+        <section class="matriz-section">
+            <h2>🔥 Matriz de Calor - Riesgos Brutos</h2>
+            <div id="matrizCalorBrutoContainer"></div>
+        </section>
+
+        <section class="matriz-section">
+            <h2>✅ Matriz de Calor - Riesgos Residuales</h2>
+            <div id="matrizCalorResidualContainer"></div>
+        </section>
+
+        <section class="matriz-section">
+            <h2>✨ Matriz de Calor - Oportunidades</h2>
+            <div id="matrizCalorOportunidadesContainer"></div>
+        </section>
+
+        <!-- Análisis por Proceso -->
+        <section class="matriz-section">
+            <h2>📈 Análisis por Proceso</h2>
+            <div id="analisisPorProcesoContainer"></div>
+        </section>
+
+        <!-- Controles por Tipo -->
+        <section class="matriz-section">
+            <h2>🛡️ Resumen de Controles</h2>
+            <div id="resumenControlesContainer"></div>
+        </section>
+
+        <!-- Botones de Exportación -->
+        <section class="export-section">
+            <h2>📤 Exportar Matriz</h2>
+            <p>Utilice las siguientes opciones para exportar o compartir su matriz de riesgos:</p>
+            <button class="btn" onclick="window.print()">📄 Imprimir/Exportar PDF</button>
+            <button class="btn btn-warning" onclick="exportarExcel()">📊 Exportar a Excel</button>
+            <button class="btn" onclick="location.href='index.html'">🏠 Volver al Dashboard</button>
+        </section>
+
+        <footer style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #FF9800;">
+            <p><strong>🍯 DigoN - Sistema de Gestión de Riesgos y Oportunidades</strong></p>
+            <p>🛡️ "Defensas naturales en cada mordida" | Barranqilla, Colombia</p>
+            <p>Matriz Final - Todas las Etapas Integradas</p>
+            <p style="color: #7f8c8d; font-size: 0.9em;">Universidad Libre - Sistemas Integrados de Gestión | © 2025</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        initializeData();
+
+        // Cargar información de organización
+        const infoOrg = localStorage.getItem('infoOrganizacion');
+        if (infoOrg) {
+            const info = JSON.parse(infoOrg);
+            document.getElementById('displayNombreOrg').textContent = info.nombre || 'No especificado';
+            document.getElementById('displaySectorOrg').textContent = info.sector || 'No especificado';
+            document.getElementById('displayResponsableOrg').textContent = info.responsable || 'No especificado';
+        }
+        document.getElementById('displayFecha').textContent = new Date().toLocaleDateString('es-ES', {
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        // Actualizar resumen
+        document.getElementById('resumenProcesos').textContent = riskData.procesos.length;
+        document.getElementById('resumenRiesgos').textContent = riskData.riesgos.filter(r => r.tipo === 'riesgo').length;
+        document.getElementById('resumenOportunidades').textContent = riskData.riesgos.filter(r => r.tipo === 'oportunidad').length;
+        document.getElementById('resumenControles').textContent = riskData.controles.length;
+
+        // Generar matriz completa
+        function generarMatrizCompleta() {
+            const container = document.getElementById('matrizCompletaContainer');
+            if (!container) return;
+
+            if (riskData.riesgos.length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">No hay riesgos registrados. Por favor, agregue riesgos en la página de Riesgos.</div>';
+                return;
+            }
+
+            const table = document.createElement('table');
+            table.className = 'matriz-final-table';
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th rowspan="2">#</th>
+                        <th rowspan="2">Proceso</th>
+                        <th rowspan="2">Tipo</th>
+                        <th rowspan="2">Descripción</th>
+                        <th rowspan="2">Causas</th>
+                        <th rowspan="2">Consecuencias</th>
+                        <th colspan="3">Riesgo Bruto</th>
+                        <th rowspan="2">Controles</th>
+                        <th colspan="3">Riesgo Residual</th>
+                        <th rowspan="2">Evidencias</th>
+                    </tr>
+                    <tr>
+                        <th>Prob.</th>
+                        <th>Imp.</th>
+                        <th>Nivel</th>
+                        <th>Prob.</th>
+                        <th>Imp.</th>
+                        <th>Nivel</th>
+                    </tr>
+                </thead>
+                <tbody id="matrizCompletaBody"></tbody>
+            `;
+            container.appendChild(table);
+
+            const tbody = document.getElementById('matrizCompletaBody');
+            riskData.riesgos.forEach((riesgo, index) => {
+                const proceso = riskData.procesos.find(p => p.id === riesgo.procesoId);
+                const evaluacion = riskData.evaluaciones.find(e => e.riesgoId === riesgo.id);
+                const controles = riskData.controles.filter(c => c.riesgoId === riesgo.id);
+                const tipoLabel = riesgo.tipo === 'riesgo' ? '🔴 Riesgo' : '🟢 Oportunidad';
+
+                let probResidual = 'N/A', impResidual = 'N/A', nivelResidual = 'N/A';
+                if (evaluacion && controles.length > 0) {
+                    const reduccion = controles.length >= 2 ? 2 : 1;
+                    probResidual = Math.max(1, evaluacion.probabilidadBruta - reduccion);
+                    impResidual = Math.max(1, evaluacion.impactoBruto - reduccion);
+                    const nivelCalc = calcularNivelRiesgo(probResidual, impResidual, riesgo.tipo);
+                    nivelResidual = `<span class="risk-level-${nivelCalc.clase}">${nivelCalc.nivel}</span>`;
+                }
+
+                const controlesTexto = controles.map(c => `${c.tipo}: ${c.descripcion}`).join('<br>') || 'Sin controles';
+                const evidenciasTexto = controles.map(c => c.evidencia).join('<br>') || 'Sin evidencias';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${proceso ? proceso.nombre : 'N/A'}</strong></td>
+                    <td><span class="${riesgo.tipo === 'riesgo' ? 'tag-riesgo' : 'tag-oportunidad'}">${tipoLabel}</span></td>
+                    <td>${riesgo.descripcion}</td>
+                    <td>${riesgo.causas}</td>
+                    <td>${riesgo.consecuencias}</td>
+                    <td class="text-center">${evaluacion ? evaluacion.probabilidadBruta : 'N/A'}</td>
+                    <td class="text-center">${evaluacion ? evaluacion.impactoBruto : 'N/A'}</td>
+                    <td>${(() => {
+                        if (!evaluacion) return 'N/A';
+                        const calc = calcularNivelRiesgo(evaluacion.probabilidadBruta, evaluacion.impactoBruto, riesgo.tipo);
+                        return `<span class=\"risk-level-${calc.clase}\">${calc.nivel}</span>`;
+                    })()}</td>
+                    <td class="controles-cell">${controlesTexto}</td>
+                    <td class="text-center">${probResidual}</td>
+                    <td class="text-center">${impResidual}</td>
+                    <td>${nivelResidual}</td>
+                    <td class="evidencias-cell">${evidenciasTexto}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Generar análisis por proceso
+        function generarAnalisisPorProceso() {
+            const container = document.getElementById('analisisPorProcesoContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            riskData.procesos.forEach(proceso => {
+                const riesgosDelProceso = riskData.riesgos.filter(r => r.procesoId === proceso.id);
+                const riesgosCount = riesgosDelProceso.filter(r => r.tipo === 'riesgo').length;
+                const oportunidadesCount = riesgosDelProceso.filter(r => r.tipo === 'oportunidad').length;
+
+                const card = document.createElement('div');
+                card.className = 'proceso-analisis-card';
+                card.innerHTML = `
+                    <h3>${proceso.nombre}</h3>
+                    <p><strong>Justificación:</strong> ${proceso.justificacion}</p>
+                    <div class="proceso-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">${riesgosCount}</span>
+                            <span class="stat-label">Riesgos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">${oportunidadesCount}</span>
+                            <span class="stat-label">Oportunidades</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">${riesgosDelProceso.length}</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Generar resumen de controles
+        function generarResumenControles() {
+            const container = document.getElementById('resumenControlesContainer');
+            if (!container) return;
+
+            const preventivos = riskData.controles.filter(c => c.tipo === 'preventivo');
+            const detectivos = riskData.controles.filter(c => c.tipo === 'detectivo');
+            const correctivos = riskData.controles.filter(c => c.tipo === 'correctivo');
+
+            container.innerHTML = `
+                <div class="controles-resumen-grid">
+                    <div class="control-resumen-card preventivo-card">
+                        <h3>🟢 Controles Preventivos</h3>
+                        <div class="control-count">${preventivos.length}</div>
+                        <p>Evitan que el riesgo ocurra</p>
+                    </div>
+                    <div class="control-resumen-card detectivo-card">
+                        <h3>🔵 Controles Detectivos</h3>
+                        <div class="control-count">${detectivos.length}</div>
+                        <p>Identifican cuando ocurre</p>
+                    </div>
+                    <div class="control-resumen-card correctivo-card">
+                        <h3>🟠 Controles Correctivos</h3>
+                        <div class="control-count">${correctivos.length}</div>
+                        <p>Corrigen el impacto</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function exportarExcel() {
+            // Verificar que SheetJS esté cargado
+            if (typeof XLSX === 'undefined') {
+                alert('❌ Error: Librería de Excel no cargada. Por favor, recargue la página.');
+                return;
+            }
+
+            // Obtener información de organización
+            const infoOrg = localStorage.getItem('infoOrganizacion');
+            const info = infoOrg ? JSON.parse(infoOrg) : {};
+
+            // Crear libro de Excel
+            const wb = XLSX.utils.book_new();
+
+            // HOJA 1: Información General
+            const wsInfo = XLSX.utils.aoa_to_sheet([
+                ['🍯 DigoN - Sistema de Gestión de Riesgos y Oportunidades'],
+                [],
+                ['Información de la Organización'],
+                ['Organización:', info.nombre || 'No especificado'],
+                ['Sector:', info.sector || 'No especificado'],
+                ['Responsable:', info.responsable || 'No especificado'],
+                ['Fecha de Elaboración:', new Date().toLocaleDateString('es-ES')],
+                [],
+                ['Resumen Ejecutivo'],
+                ['Procesos Analizados:', riskData.procesos.length],
+                ['Riesgos Identificados:', riskData.riesgos.filter(r => r.tipo === 'riesgo').length],
+                ['Oportunidades:', riskData.riesgos.filter(r => r.tipo === 'oportunidad').length],
+                ['Controles Implementados:', riskData.controles.length],
+                [],
+                ['Equipo de Trabajo'],
+                ['Breider Rangel'],
+                ['Juan Arzuza'],
+                ['Ilzon Díaz'],
+                ['Sergio'],
+                [],
+                ['Universidad Libre - Sistemas Integrados de Gestión'],
+                ['ISO 31000:2018 - Gestión de Riesgos']
+            ]);
+            XLSX.utils.book_append_sheet(wb, wsInfo, 'Información General');
+
+            // HOJA 2: Procesos
+            const procesosData = [['#', 'Proceso', 'Justificación', 'Fecha']];
+            riskData.procesos.forEach((proceso, index) => {
+                procesosData.push([
+                    index + 1,
+                    proceso.nombre,
+                    proceso.justificacion,
+                    new Date(proceso.fecha).toLocaleDateString('es-ES')
+                ]);
+            });
+            const wsProcesos = XLSX.utils.aoa_to_sheet(procesosData);
+            XLSX.utils.book_append_sheet(wb, wsProcesos, 'Procesos');
+
+            // HOJA 3: Riesgos y Oportunidades
+            const riesgosData = [['#', 'Proceso', 'Tipo', 'Descripción', 'Causas', 'Consecuencias']];
+            riskData.riesgos.forEach((riesgo, index) => {
+                const proceso = riskData.procesos.find(p => p.id === riesgo.procesoId);
+                riesgosData.push([
+                    index + 1,
+                    proceso ? proceso.nombre : 'N/A',
+                    riesgo.tipo.toUpperCase(),
+                    riesgo.descripcion,
+                    riesgo.causas || '',
+                    riesgo.consecuencias || ''
+                ]);
+            });
+            const wsRiesgos = XLSX.utils.aoa_to_sheet(riesgosData);
+            XLSX.utils.book_append_sheet(wb, wsRiesgos, 'Riesgos y Oportunidades');
+
+            // HOJA 4: Evaluaciones
+            const evaluacionesData = [['#', 'Proceso', 'Riesgo/Oportunidad', 'Tipo', 'Probabilidad', 'Impacto', 'Nivel', 'Valor']];
+            riskData.evaluaciones.forEach((evaluacion, index) => {
+                const riesgo = riskData.riesgos.find(r => r.id === evaluacion.riesgoId);
+                const proceso = riesgo ? riskData.procesos.find(p => p.id === riesgo.procesoId) : null;
+                evaluacionesData.push([
+                    index + 1,
+                    proceso ? proceso.nombre : 'N/A',
+                    riesgo ? riesgo.descripcion.substring(0, 50) + '...' : 'N/A',
+                    riesgo ? riesgo.tipo.toUpperCase() : 'N/A',
+                    evaluacion.probabilidadBruta,
+                    evaluacion.impactoBruto,
+                    evaluacion.nivelBruto,
+                    evaluacion.valorBruto
+                ]);
+            });
+            const wsEvaluaciones = XLSX.utils.aoa_to_sheet(evaluacionesData);
+            XLSX.utils.book_append_sheet(wb, wsEvaluaciones, 'Evaluaciones');
+
+            // HOJA 5: Controles
+            const controlesData = [['#', 'Riesgo', 'Tipo Control', 'Descripción', 'Responsable', 'Evidencia']];
+            riskData.controles.forEach((control, index) => {
+                const riesgo = riskData.riesgos.find(r => r.id === control.riesgoId);
+                controlesData.push([
+                    index + 1,
+                    riesgo ? riesgo.descripcion.substring(0, 40) + '...' : 'N/A',
+                    control.tipo.toUpperCase(),
+                    control.descripcion,
+                    control.responsable || '',
+                    control.evidencia || ''
+                ]);
+            });
+            const wsControles = XLSX.utils.aoa_to_sheet(controlesData);
+            XLSX.utils.book_append_sheet(wb, wsControles, 'Controles');
+
+            // HOJA 6: Matriz Completa Integrada
+            const matrizData = [['#', 'Proceso', 'Tipo', 'Riesgo/Oportunidad', 'Causas', 'Consecuencias', 
+                                 'Prob.', 'Imp.', 'Nivel Bruto', 'Controles', 'Riesgo Residual']];
+            
+            riskData.riesgos.forEach((riesgo, index) => {
+                const proceso = riskData.procesos.find(p => p.id === riesgo.procesoId);
+                const evaluacion = riskData.evaluaciones.find(e => e.riesgoId === riesgo.id);
+                const controlesRiesgo = riskData.controles.filter(c => c.riesgoId === riesgo.id);
+                
+                let nivelResidual = 'Sin evaluar';
+                if (evaluacion) {
+                    const reduccion = controlesRiesgo.length >= 2 ? 2 : controlesRiesgo.length >= 1 ? 1 : 0;
+                    const valorResidual = Math.max(1, evaluacion.valorBruto - reduccion);
+                    nivelResidual = valorResidual <= 3 ? 'Bajo' : valorResidual <= 9 ? 'Medio' : 'Alto';
+                }
+                
+                matrizData.push([
+                    index + 1,
+                    proceso ? proceso.nombre : 'N/A',
+                    riesgo.tipo.toUpperCase(),
+                    riesgo.descripcion,
+                    riesgo.causas || '',
+                    riesgo.consecuencias || '',
+                    evaluacion ? evaluacion.probabilidadBruta : 'N/A',
+                    evaluacion ? evaluacion.impactoBruto : 'N/A',
+                    evaluacion ? evaluacion.nivelBruto : 'N/A',
+                    controlesRiesgo.length,
+                    nivelResidual
+                ]);
+            });
+            const wsMatriz = XLSX.utils.aoa_to_sheet(matrizData);
+            XLSX.utils.book_append_sheet(wb, wsMatriz, 'Matriz Completa');
+
+            // HOJA 7: Resumen de Controles
+            const preventivos = riskData.controles.filter(c => c.tipo === 'preventivo');
+            const detectivos = riskData.controles.filter(c => c.tipo === 'detectivo');
+            const correctivos = riskData.controles.filter(c => c.tipo === 'correctivo');
+            
+            const resumenControlesData = [
+                ['Resumen de Controles por Tipo'],
+                [],
+                ['Tipo de Control', 'Cantidad', 'Porcentaje'],
+                ['Preventivos', preventivos.length, ((preventivos.length / riskData.controles.length) * 100).toFixed(1) + '%'],
+                ['Detectivos', detectivos.length, ((detectivos.length / riskData.controles.length) * 100).toFixed(1) + '%'],
+                ['Correctivos', correctivos.length, ((correctivos.length / riskData.controles.length) * 100).toFixed(1) + '%'],
+                ['TOTAL', riskData.controles.length, '100%']
+            ];
+            const wsResumenControles = XLSX.utils.aoa_to_sheet(resumenControlesData);
+            XLSX.utils.book_append_sheet(wb, wsResumenControles, 'Resumen Controles');
+
+            // Generar archivo y descargar
+            const fecha = new Date().toISOString().split('T')[0];
+            const nombreArchivo = `DigoN_Matriz_Riesgos_${fecha}.xlsx`;
+            XLSX.writeFile(wb, nombreArchivo);
+            
+            alert('✅ Matriz exportada exitosamente a Excel\n\nArchivo: ' + nombreArchivo);
+        }
+
+        // Ejecutar funciones
+        generarMatrizCompleta();
+        generarMatrizCalor(document.getElementById('matrizCalorBrutoContainer'), 'riesgo', 'bruto');
+        generarMatrizCalor(document.getElementById('matrizCalorResidualContainer'), 'riesgo', 'residual');
+        generarMatrizCalor(document.getElementById('matrizCalorOportunidadesContainer'), 'oportunidad', 'bruto');
+        generarAnalisisPorProceso();
+        generarResumenControles();
+    </script>
+</body>
+</html>

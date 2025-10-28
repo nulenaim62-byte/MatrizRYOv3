@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Sistema de Gestión de Riesgos y Oportunidades</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="Logo DigoN" class="logo">
+            <h1>🍯 DigoN - Sistema de Gestión de Riesgos</h1>
+            <p class="subtitle">🛡️ "Defensas naturales en cada mordida" | Panel de Control y Resumen Ejecutivo</p>
+        </header>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-btn">Dashboard</a>
+            <a href="Riesgos.html" class="nav-btn">Riesgos</a>
+            <a href="TabEvaluacion.html" class="nav-btn">Evaluación</a>
+            <a href="clasificacionControles.html" class="nav-btn">Controles</a>
+            <a href="CriteriosImpactos.html" class="nav-btn">Criterios</a>
+            <a href="MatrizFinal.html" class="nav-btn">Matriz Final</a>
+        </nav>
+
+        <!-- Dashboard Principal -->
+        <section class="dashboard">
+            <h2>📊 Dashboard - Resumen Ejecutivo</h2>
+            
+            <!-- KPIs Principales -->
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-primary">
+                    <div class="kpi-icon">📋</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="totalProcesos">0</div>
+                        <div class="kpi-label">Procesos Clave</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-warning">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="totalRiesgosOnly">0</div>
+                        <div class="kpi-label">Riesgos Identificados</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-success">
+                    <div class="kpi-icon">✨</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="totalOportunidades">0</div>
+                        <div class="kpi-label">Oportunidades</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-info">
+                    <div class="kpi-icon">🛡️</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="totalControles">0</div>
+                        <div class="kpi-label">Controles Activos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos y Estadísticas -->
+            <div class="dashboard-grid">
+                <!-- Distribución de Riesgos por Nivel -->
+                <div class="dashboard-card">
+                    <h3>📈 Distribución de Riesgos por Nivel</h3>
+                    <div class="risk-distribution">
+                        <div class="risk-bar-container">
+                            <div class="risk-bar-label">
+                                <span class="risk-level-bajo">● Bajo</span>
+                                <span class="risk-bar-value" id="riesgosBajo">0</span>
+                            </div>
+                            <div class="risk-bar-track">
+                                <div class="risk-bar-fill risk-bar-bajo" id="barBajo" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="risk-bar-container">
+                            <div class="risk-bar-label">
+                                <span class="risk-level-medio">● Medio</span>
+                                <span class="risk-bar-value" id="riesgosMedio">0</span>
+                            </div>
+                            <div class="risk-bar-track">
+                                <div class="risk-bar-fill risk-bar-medio" id="barMedio" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="risk-bar-container">
+                            <div class="risk-bar-label">
+                                <span class="risk-level-alto">● Alto</span>
+                                <span class="risk-bar-value" id="riesgosAlto">0</span>
+                            </div>
+                            <div class="risk-bar-track">
+                                <div class="risk-bar-fill risk-bar-alto" id="barAlto" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="risk-bar-container">
+                            <div class="risk-bar-label">
+                                <span class="risk-level-extremo">● Extremo</span>
+                                <span class="risk-bar-value" id="riesgosExtremo">0</span>
+                            </div>
+                            <div class="risk-bar-track">
+                                <div class="risk-bar-fill risk-bar-extremo" id="barExtremo" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipos de Controles -->
+                <div class="dashboard-card">
+                    <h3>🛡️ Controles por Tipo</h3>
+                    <div class="control-stats">
+                        <div class="control-item">
+                            <div class="control-circle preventivo">
+                                <span id="controlesPreventivos">0</span>
+                            </div>
+                            <div class="control-label">Preventivos</div>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-circle detectivo">
+                                <span id="controlesDetectivos">0</span>
+                            </div>
+                            <div class="control-label">Detectivos</div>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-circle correctivo">
+                                <span id="controlesCorrectivos">0</span>
+                            </div>
+                            <div class="control-label">Correctivos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estado de Completitud -->
+                <div class="dashboard-card">
+                    <h3>✅ Estado de Completitud</h3>
+                    <div class="progress-list">
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Procesos Identificados</span>
+                                <span id="progressProcesos">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="fillProcesos" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Riesgos Evaluados</span>
+                                <span id="progressEvaluaciones">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="fillEvaluaciones" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Controles Definidos</span>
+                                <span id="progressControles">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="fillControles" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertas y Recomendaciones -->
+                <div class="dashboard-card">
+                    <h3>🔔 Alertas y Recomendaciones</h3>
+                    <div id="alertasContainer" class="alertas-list">
+                        <div class="alerta-item alerta-info">
+                            <span class="alerta-icon">ℹ️</span>
+                            <span>Cargando datos del sistema...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="form-header" onclick="toggleFormSection('formOrganizacion')">
+                <h2>Información de la Organización</h2>
+                <span class="toggle-icon" id="formOrganizacionIcon">▼</span>
+            </div>
+            <div class="form-content" id="formOrganizacion">
+                <div class="form-group">
+                    <label for="nombreOrganizacion">Nombre de la Organización:</label>
+                    <input type="text" id="nombreOrganizacion" placeholder="Ingrese el nombre de la organización">
+                </div>
+                <div class="form-group">
+                    <label for="sectorOrganizacion">Sector/Industria:</label>
+                    <input type="text" id="sectorOrganizacion" placeholder="Ej: Manufactura, Servicios, Tecnología">
+                </div>
+                <div class="form-group">
+                    <label for="responsableMatriz">Responsable de la Matriz:</label>
+                    <input type="text" id="responsableMatriz" placeholder="Nombre del responsable">
+                </div>
+                <button class="btn" onclick="guardarInfoOrganizacion()">💾 Guardar Información</button>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>🚀 Acciones Rápidas</h2>
+            <div class="acciones-rapidas">
+                <a href="MatrizFinal.html" class="accion-btn accion-primary">
+                    <span class="accion-icon">📋</span>
+                    <span class="accion-text">Ver Matriz Final</span>
+                </a>
+                <a href="Riesgos.html" class="accion-btn accion-success">
+                    <span class="accion-icon">➕</span>
+                    <span class="accion-text">Agregar Riesgos</span>
+                </a>
+                <button onclick="exportarDatosJSON()" class="accion-btn accion-primary">
+                    <span class="accion-icon">💾</span>
+                    <span class="accion-text">Exportar a JSON</span>
+                </button>
+                <button onclick="importarDatosJSON()" class="accion-btn accion-info">
+                    <span class="accion-icon">📂</span>
+                    <span class="accion-text">Importar JSON</span>
+                </button>
+                <button onclick="window.print()" class="accion-btn accion-warning">
+                    <span class="accion-icon">📄</span>
+                    <span class="accion-text">Imprimir Dashboard</span>
+                </button>
+                <button onclick="limpiarDatos()" class="accion-btn accion-danger">
+                    <span class="accion-icon">🗑️</span>
+                    <span class="accion-text">Limpiar Datos</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>📋 Progreso de Etapas del Taller</h2>
+            <div class="etapas-taller">
+                <div class="etapa-item" id="etapa1">
+                    <div class="etapa-numero">1</div>
+                    <div class="etapa-contenido">
+                        <h4>Identificación de Procesos</h4>
+                        <p>Seleccionar 3 procesos clave con justificación</p>
+                        <div class="etapa-status" id="status-etapa1">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa2">
+                    <div class="etapa-numero">2</div>
+                    <div class="etapa-contenido">
+                        <h4>Identificación de Riesgos y Oportunidades</h4>
+                        <p>1 riesgo + 1 oportunidad por proceso (mínimo 3 de cada)</p>
+                        <div class="etapa-status" id="status-etapa2">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa3">
+                    <div class="etapa-numero">3</div>
+                    <div class="etapa-contenido">
+                        <h4>Análisis de Causas y Consecuencias</h4>
+                        <p>Describir causas y consecuencias de cada riesgo</p>
+                        <div class="etapa-status" id="status-etapa3">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa4">
+                    <div class="etapa-numero">4</div>
+                    <div class="etapa-contenido">
+                        <h4>Evaluación del Riesgo Bruto</h4>
+                        <p>Evaluar probabilidad e impacto de cada riesgo/oportunidad</p>
+                        <div class="etapa-status" id="status-etapa4">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa5">
+                    <div class="etapa-numero">5</div>
+                    <div class="etapa-contenido">
+                        <h4>Definición de Controles</h4>
+                        <p>Proponer controles con responsables para cada riesgo</p>
+                        <div class="etapa-status" id="status-etapa5">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa6">
+                    <div class="etapa-numero">6</div>
+                    <div class="etapa-contenido">
+                        <h4>Evaluación del Riesgo Residual</h4>
+                        <p>Calculado automáticamente después de definir controles</p>
+                        <div class="etapa-status" id="status-etapa6">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa7">
+                    <div class="etapa-numero">7</div>
+                    <div class="etapa-contenido">
+                        <h4>Evidencias del Control</h4>
+                        <p>Documentar cómo se demuestra que el control funciona</p>
+                        <div class="etapa-status" id="status-etapa7">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="etapa-item" id="etapa8">
+                    <div class="etapa-numero">8</div>
+                    <div class="etapa-contenido">
+                        <h4>Matriz Final</h4>
+                        <p>Integración de todas las etapas en la matriz completa</p>
+                        <div class="etapa-status" id="status-etapa8">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>📖 Guía de Uso del Sistema</h2>
+            <div class="criteria-card">
+                <h3>📝 Instrucciones Generales</h3>
+                <ol style="line-height: 2;">
+                    <li><strong>Riesgos:</strong> Comience identificando los procesos clave y sus riesgos/oportunidades.</li>
+                    <li><strong>Evaluación:</strong> Evalúe cada riesgo usando criterios de probabilidad e impacto.</li>
+                    <li><strong>Controles:</strong> Defina controles para mitigar los riesgos identificados.</li>
+                    <li><strong>Criterios:</strong> Consulte las páginas de criterios para guiar sus evaluaciones.</li>
+                    <li><strong>Matriz Final:</strong> Revise la matriz completa con riesgos brutos y residuales.</li>
+                    <li><strong>Exportar:</strong> Imprima o exporte su matriz para presentación.</li>
+                </ol>
+            </div>
+
+            <div class="criteria-card">
+                <h3>🎓 Criterios de Evaluación del Proyecto</h3>
+                <p>Asegúrese de cumplir con los siguientes requisitos:</p>
+                <ul style="line-height: 2;">
+                    <li>✅ Tres procesos clave identificados y justificados</li>
+                    <li>✅ Al menos un riesgo y una oportunidad por proceso</li>
+                    <li>✅ Análisis de causas y consecuencias completo</li>
+                    <li>✅ Evaluación de riesgo bruto (probabilidad × impacto)</li>
+                    <li>✅ Controles definidos con responsables</li>
+                    <li>✅ Evidencias de control documentadas</li>
+                    <li>✅ Evaluación de riesgo residual</li>
+                    <li>✅ Matriz final integrada</li>
+                </ul>
+            </div>
+        </section>
+
+        
+
+        <section class="form-section">
+            <h2>🎓 Información Académica</h2>
+            <div class="info-box">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">🏛️ Universidad Libre</h3>
+                    <p style="font-size: 1.1em; font-weight: 600; color: var(--text-dark);">Asignatura: Sistemas Integrados de Gestión</p>
+                </div>
+                
+                <div style="background: var(--white); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4 style="color: var(--primary-color); text-align: center; margin-bottom: 15px;">👥 Equipo de Trabajo</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: center;">
+                        <div style="padding: 15px; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                            <p style="font-weight: 600; color: var(--text-dark); margin: 0;">👨‍💻 Breider Rangel</p>
+                        </div>
+                        <div style="padding: 15px; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                            <p style="font-weight: 600; color: var(--text-dark); margin: 0;">👨‍💻 Juan Arzuza</p>
+                        </div>
+                        <div style="padding: 15px; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                            <p style="font-weight: 600; color: var(--text-dark); margin: 0;">👨‍💻 Ilzon Díaz</p>
+                        </div>
+                        <div style="padding: 15px; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                            <p style="font-weight: 600; color: var(--text-dark); margin: 0;">👨‍💻 Sergio</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border-color);">
+                    <p style="font-size: 0.95em; color: #666;">
+                        <strong>Proyecto:</strong> Matriz de Riesgos y Oportunidades - DigoN<br>
+                        <strong>Año:</strong> 2024
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #FF9800;">
+            <p><strong>🍯 DigoN - Sistema de Gestión de Riesgos y Oportunidades</strong></p>
+            <p>🛡️ "Defensas naturales en cada mordida" | Medellín, Colombia</p>
+            
+            <p style="color: #7f8c8d; font-size: 0.9em;">Universidad Libre - Sistemas Integrados de Gestión | © 2024</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        initializeData();
+        
+        // Actualizar Dashboard
+        function actualizarDashboard() {
+            // KPIs principales
+            const totalRiesgosOnly = riskData.riesgos.filter(r => r.tipo === 'riesgo').length;
+            const totalOportunidades = riskData.riesgos.filter(r => r.tipo === 'oportunidad').length;
+            
+            document.getElementById('totalProcesos').textContent = riskData.procesos.length;
+            document.getElementById('totalRiesgosOnly').textContent = totalRiesgosOnly;
+            document.getElementById('totalOportunidades').textContent = totalOportunidades;
+            document.getElementById('totalControles').textContent = riskData.controles.length;
+            
+            // Distribución de riesgos
+            let bajo = 0, medio = 0, alto = 0, extremo = 0;
+            riskData.evaluaciones.forEach(ev => {
+                if (ev.nivelBruto === 'Bajo') bajo++;
+                else if (ev.nivelBruto === 'Medio') medio++;
+                else if (ev.nivelBruto === 'Alto') alto++;
+                else if (ev.nivelBruto === 'Extremo') extremo++;
+            });
+            
+            const totalEval = riskData.evaluaciones.length || 1;
+            document.getElementById('riesgosBajo').textContent = bajo;
+            document.getElementById('riesgosMedio').textContent = medio;
+            document.getElementById('riesgosAlto').textContent = alto;
+            document.getElementById('riesgosExtremo').textContent = extremo;
+            
+            // Barras de progreso
+            document.getElementById('barBajo').style.width = `${(bajo / totalEval) * 100}%`;
+            document.getElementById('barMedio').style.width = `${(medio / totalEval) * 100}%`;
+            document.getElementById('barAlto').style.width = `${(alto / totalEval) * 100}%`;
+            document.getElementById('barExtremo').style.width = `${(extremo / totalEval) * 100}%`;
+            
+            // Tipos de controles
+            let preventivos = 0, detectivos = 0, correctivos = 0;
+            riskData.controles.forEach(c => {
+                if (c.tipo === 'preventivo') preventivos++;
+                else if (c.tipo === 'detectivo') detectivos++;
+                else if (c.tipo === 'correctivo') correctivos++;
+            });
+            document.getElementById('controlesPreventivos').textContent = preventivos;
+            document.getElementById('controlesDetectivos').textContent = detectivos;
+            document.getElementById('controlesCorrectivos').textContent = correctivos;
+            
+            // Estado de completitud
+            const progProcesos = Math.min((riskData.procesos.length / 3) * 100, 100);
+            const progEval = riskData.riesgos.length > 0 ? (riskData.evaluaciones.length / riskData.riesgos.length) * 100 : 0;
+            const progControles = riskData.riesgos.length > 0 ? (riskData.controles.length / riskData.riesgos.length) * 100 : 0;
+            
+            document.getElementById('progressProcesos').textContent = `${Math.round(progProcesos)}%`;
+            document.getElementById('fillProcesos').style.width = `${progProcesos}%`;
+            
+            document.getElementById('progressEvaluaciones').textContent = `${Math.round(progEval)}%`;
+            document.getElementById('fillEvaluaciones').style.width = `${progEval}%`;
+            
+            document.getElementById('progressControles').textContent = `${Math.round(progControles)}%`;
+            document.getElementById('fillControles').style.width = `${progControles}%`;
+            
+            // Alertas y recomendaciones
+            generarAlertas();
+        }
+        
+        function generarAlertas() {
+            const container = document.getElementById('alertasContainer');
+            container.innerHTML = '';
+            
+            // Verificar procesos
+            if (riskData.procesos.length < 3) {
+                container.innerHTML += `
+                    <div class="alerta-item alerta-warning">
+                        <span class="alerta-icon">⚠️</span>
+                        <span>Se requieren al menos 3 procesos clave. Actualmente: ${riskData.procesos.length}</span>
+                    </div>`;
+            }
+            
+            // Verificar riesgos sin evaluar
+            const riesgosSinEvaluar = riskData.riesgos.length - riskData.evaluaciones.length;
+            if (riesgosSinEvaluar > 0) {
+                container.innerHTML += `
+                    <div class="alerta-item alerta-warning">
+                        <span class="alerta-icon">📊</span>
+                        <span>${riesgosSinEvaluar} riesgo(s) sin evaluar</span>
+                    </div>`;
+            }
+            
+            // Verificar riesgos sin controles
+            const riesgosSinControles = riskData.riesgos.filter(r => 
+                !riskData.controles.some(c => c.riesgoId === r.id)
+            ).length;
+            if (riesgosSinControles > 0) {
+                container.innerHTML += `
+                    <div class="alerta-item alerta-danger">
+                        <span class="alerta-icon">🛡️</span>
+                        <span>${riesgosSinControles} riesgo(s) sin controles definidos</span>
+                    </div>`;
+            }
+            
+            // Riesgos altos o extremos
+            const riesgosAltoExtremo = riskData.evaluaciones.filter(e => 
+                e.nivelBruto === 'Alto' || e.nivelBruto === 'Extremo'
+            ).length;
+            if (riesgosAltoExtremo > 0) {
+                container.innerHTML += `
+                    <div class="alerta-item alerta-danger">
+                        <span class="alerta-icon">🔴</span>
+                        <span>${riesgosAltoExtremo} riesgo(s) de nivel Alto o Extremo requieren atención inmediata</span>
+                    </div>`;
+            }
+            
+            // Todo completo
+            if (riskData.procesos.length >= 3 && riesgosSinEvaluar === 0 && riesgosSinControles === 0) {
+                container.innerHTML += `
+                    <div class="alerta-item alerta-success">
+                        <span class="alerta-icon">✅</span>
+                        <span>¡Excelente! Matriz de riesgos completa y actualizada</span>
+                    </div>`;
+            }
+        }
+        
+        // Actualizar estado de etapas del taller
+        function actualizarEstadoEtapas() {
+            const totalRiesgos = riskData.riesgos.filter(r => r.tipo === 'riesgo').length;
+            const totalOportunidades = riskData.riesgos.filter(r => r.tipo === 'oportunidad').length;
+            
+            // Etapa 1: 3 procesos
+            actualizarEtapa('etapa1', riskData.procesos.length >= 3, riskData.procesos.length > 0);
+            
+            // Etapa 2: Al menos 3 riesgos y 3 oportunidades
+            actualizarEtapa('etapa2', totalRiesgos >= 3 && totalOportunidades >= 3, riskData.riesgos.length > 0);
+            
+            // Etapa 3: Todos los riesgos tienen causas y consecuencias
+            const riesgosCompletos = riskData.riesgos.every(r => r.causas && r.consecuencias);
+            actualizarEtapa('etapa3', riesgosCompletos && riskData.riesgos.length > 0, riskData.riesgos.length > 0);
+            
+            // Etapa 4: Todos los riesgos evaluados
+            const todosEvaluados = riskData.riesgos.length > 0 && riskData.evaluaciones.length === riskData.riesgos.length;
+            actualizarEtapa('etapa4', todosEvaluados, riskData.evaluaciones.length > 0);
+            
+            // Etapa 5: Todos los riesgos tienen controles
+            const todosConControles = riskData.riesgos.length > 0 && riskData.riesgos.every(r => 
+                riskData.controles.some(c => c.riesgoId === r.id)
+            );
+            actualizarEtapa('etapa5', todosConControles, riskData.controles.length > 0);
+            
+            // Etapa 6: Riesgo residual (automático si hay controles)
+            actualizarEtapa('etapa6', todosConControles, riskData.controles.length > 0);
+            
+            // Etapa 7: Todos los controles tienen evidencias
+            const todosConEvidencias = riskData.controles.length > 0 && riskData.controles.every(c => c.evidencia);
+            actualizarEtapa('etapa7', todosConEvidencias, riskData.controles.length > 0);
+            
+            // Etapa 8: Todas las anteriores completas
+            const todasCompletas = riskData.procesos.length >= 3 && todosEvaluados && todosConControles && todosConEvidencias;
+            actualizarEtapa('etapa8', todasCompletas, todasCompletas);
+        }
+        
+        function actualizarEtapa(etapaId, completada, enProgreso) {
+            const etapaElement = document.getElementById(etapaId);
+            const statusElement = document.getElementById('status-' + etapaId);
+            
+            if (!etapaElement || !statusElement) return;
+            
+            etapaElement.classList.remove('completada', 'en-progreso');
+            
+            if (completada) {
+                etapaElement.classList.add('completada');
+                statusElement.innerHTML = '<span class="status-icon">✅</span><span class="status-text">Completada</span>';
+            } else if (enProgreso) {
+                etapaElement.classList.add('en-progreso');
+                statusElement.innerHTML = '<span class="status-icon">🔄</span><span class="status-text">En Progreso</span>';
+            } else {
+                statusElement.innerHTML = '<span class="status-icon">⏳</span><span class="status-text">Pendiente</span>';
+            }
+        }
+        
+        // Ejecutar actualizaciones
+        actualizarDashboard();
+        actualizarEstadoEtapas();
+        
+        // Cargar información de organización
+        const infoOrg = localStorage.getItem('infoOrganizacion');
+        if (infoOrg) {
+            const info = JSON.parse(infoOrg);
+            document.getElementById('nombreOrganizacion').value = info.nombre || '';
+            document.getElementById('sectorOrganizacion').value = info.sector || '';
+            document.getElementById('responsableMatriz').value = info.responsable || '';
+        }
+        
+        function guardarInfoOrganizacion() {
+            const info = {
+                nombre: document.getElementById('nombreOrganizacion').value,
+                sector: document.getElementById('sectorOrganizacion').value,
+                responsable: document.getElementById('responsableMatriz').value
+            };
+            localStorage.setItem('infoOrganizacion', JSON.stringify(info));
+            alert('Información guardada correctamente');
+        }
+    </script>
+</body>
+</html>

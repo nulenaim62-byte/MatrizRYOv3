@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Identificación de Riesgos y Oportunidades</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="Logo DigoN" class="logo">
+            <h1>🍯 DigoN - Identificación de Riesgos y Oportunidades</h1>
+            <p class="subtitle">🛡️ Etapa 1 y 2: Procesos Clave, Riesgos y Oportunidades</p>
+        </header>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-btn">Dashboard</a>
+            <a href="Riesgos.html" class="nav-btn">Riesgos</a>
+            <a href="TabEvaluacion.html" class="nav-btn">Evaluación</a>
+            <a href="clasificacionControles.html" class="nav-btn">Controles</a>
+            <a href="CriteriosImpactos.html" class="nav-btn">Criterios</a>
+            <a href="MatrizFinal.html" class="nav-btn">Matriz Final</a>
+        </nav>
+
+        <section class="form-section">
+            <div class="form-header" onclick="toggleFormSection('formProcesos')">
+                <h2>Etapa 1: Identificación de Procesos Clave</h2>
+                <span class="toggle-icon" id="formProcesosIcon">▼</span>
+            </div>
+            <div class="form-content" id="formProcesos">
+                <div class="info-box">
+                    <strong>Instrucciones:</strong> Identifique tres procesos principales de su organización y justifique por qué son considerados clave para el negocio.
+                </div>
+                
+                <div class="form-group">
+                    <label for="nombreProceso">Nombre del Proceso:</label>
+                    <input type="text" id="nombreProceso" placeholder="Ej: Gestión de Ventas">
+                </div>
+                
+                <div class="form-group">
+                    <label for="justificacionProceso">Justificación (¿Por qué es clave?):</label>
+                    <textarea id="justificacionProceso" placeholder="Explique por qué este proceso es fundamental para la organización..."></textarea>
+                </div>
+                
+                <button class="btn" onclick="agregarProceso()">➕ Agregar Proceso</button>
+                
+                <h3>Procesos Registrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Proceso</th>
+                            <th>Justificación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="procesosTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="form-header" onclick="toggleFormSection('formRiesgos')">
+                <h2>Etapa 2: Identificación de Riesgos y Oportunidades</h2>
+                <span class="toggle-icon" id="formRiesgosIcon">▼</span>
+            </div>
+            <div class="form-content" id="formRiesgos">
+                <div class="info-box">
+                    <strong>Instrucciones:</strong> Para cada proceso, identifique al menos un riesgo y una oportunidad. Analice las causas que originan el riesgo y las consecuencias si se materializa.
+                </div>
+                
+                <div class="form-group">
+                    <label for="procesoSelect">Seleccione el Proceso:</label>
+                    <select id="procesoSelect">
+                        <option value="">Seleccione un proceso</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipoRiesgo">Tipo:</label>
+                    <select id="tipoRiesgo">
+                        <option value="riesgo">Riesgo</option>
+                        <option value="oportunidad">Oportunidad</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcionRiesgo">Descripción del Riesgo/Oportunidad:</label>
+                    <textarea id="descripcionRiesgo" placeholder="Describa el riesgo o la oportunidad identificada..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="causasRiesgo">Causas (Etapa 3):</label>
+                    <textarea id="causasRiesgo" placeholder="¿Qué puede originar este riesgo?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="consecuenciasRiesgo">Consecuencias (Etapa 3):</label>
+                    <textarea id="consecuenciasRiesgo" placeholder="¿Qué pasaría si se materializa este riesgo?"></textarea>
+                </div>
+                
+                <button class="btn" onclick="agregarRiesgo()">➕ Agregar Riesgo/Oportunidad</button>
+                
+                <h3>Riesgos y Oportunidades Registrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Proceso</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Causas</th>
+                            <th>Consecuencias</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riesgosTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="alert alert-success">
+            <strong>✓ Progreso:</strong> Una vez completadas las etapas 1, 2 y 3, continúe con la evaluación de riesgos en la siguiente página.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        initializeData();
+        mostrarProcesos();
+        cargarSelectProcesos();
+        mostrarRiesgos();
+    </script>
+</body>
+</html>

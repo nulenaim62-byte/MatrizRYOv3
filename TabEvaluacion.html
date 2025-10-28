@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Evaluación de Riesgos y Oportunidades</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="Logo DigoN" class="logo">
+            <h1>🍯 DigoN - Evaluación de Riesgos y Oportunidades</h1>
+            <p class="subtitle">📊 Etapa 4: Evaluación del Riesgo Bruto</p>
+        </header>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-btn">Dashboard</a>
+            <a href="Riesgos.html" class="nav-btn">Riesgos</a>
+            <a href="TabEvaluacion.html" class="nav-btn">Evaluación</a>
+            <a href="clasificacionControles.html" class="nav-btn">Controles</a>
+            <a href="CriteriosImpactos.html" class="nav-btn">Criterios</a>
+            <a href="MatrizFinal.html" class="nav-btn">Matriz Final</a>
+        </nav>
+
+        <section class="form-section">
+            <div class="form-header" onclick="toggleFormSection('formEvaluacion')">
+                <h2>Etapa 4: Evaluación del Riesgo Bruto</h2>
+                <span class="toggle-icon" id="formEvaluacionIcon">▼</span>
+            </div>
+            <div class="form-content" id="formEvaluacion">
+                <div class="info-box">
+                    <strong>Instrucciones:</strong> Evalúe cada riesgo identificado aplicando criterios de probabilidad e impacto. 
+                    El riesgo bruto es el nivel de riesgo antes de aplicar controles.
+                    <br><br>
+                    <strong>Fórmula:</strong> Nivel de Riesgo = Probabilidad × Impacto
+                    <br>
+                    <strong>Escala:</strong> 1-4 = Bajo | 5-9 = Medio | 10-16 = Alto | 17-25 = Extremo
+                </div>
+                
+                <div class="form-group">
+                    <label for="riesgoSelect">Seleccione el Riesgo u Oportunidad:</label>
+                    <select id="riesgoSelect">
+                        <option value="">Seleccione un riesgo u oportunidad</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="probabilidadBruta">Probabilidad (1-5):</label>
+                    <select id="probabilidadBruta">
+                        <option value="">Seleccione</option>
+                        <option value="1">1 - Muy Bajo (< 5%)</option>
+                        <option value="2">2 - Bajo (5-25%)</option>
+                        <option value="3">3 - Medio (25-50%)</option>
+                        <option value="4">4 - Alto (50-75%)</option>
+                        <option value="5">5 - Muy Alto (> 75%)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="impactoBruto">Impacto (1-5):</label>
+                    <select id="impactoBruto">
+                        <option value="">Seleccione</option>
+                        <option value="1">1 - Insignificante</option>
+                        <option value="2">2 - Menor</option>
+                        <option value="3">3 - Moderado</option>
+                        <option value="4">4 - Mayor</option>
+                        <option value="5">5 - Catastrófico</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="agregarEvaluacion()">📈 Evaluar Riesgo u Oportunidad</button>
+                
+                <h3>Evaluaciones Registradas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Proceso</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Probabilidad</th>
+                            <th>Impacto</th>
+                            <th>Valor</th>
+                            <th>Nivel de Riesgo Bruto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evaluacionesTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Matriz de Evaluación de Riesgos</h2>
+            <div class="risk-matrix-detailed">
+                <div class="matrix-row matrix-header-row">
+                    <div class="matrix-label-vertical">
+                        <span>PROBABILIDAD</span>
+                    </div>
+                    <div class="matrix-label-cell"></div>
+                    <div class="matrix-label-cell"><strong>A (Casi Certeza)</strong></div>
+                    <div class="matrix-label-cell"><strong>5</strong></div>
+                    <div class="matrix-cell-detailed matrix-alto-insignificante">
+                        <strong>ZONA ALTA INSIGNIFICANTE / CASI CERTEZA</strong><br>(8)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-menor">
+                        <strong>ZONA ALTA MENOR / CASI CERTEZA</strong><br>(10)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-moderado">
+                        <strong>ZONA INACEPTABLE MODERADO / CASI CERTEZA</strong><br>(15)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-mayor">
+                        <strong>ZONA INACEPTABLE MAYOR / CASI CERTEZA</strong><br>(20)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-extremo">
+                        <strong>ZONA INACEPTABLE EXTREMO / CASI CERTEZA</strong><br>(25)
+                    </div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label-cell"></div>
+                    <div class="matrix-label-cell"><strong>B (Probable)</strong></div>
+                    <div class="matrix-label-cell"><strong>4</strong></div>
+                    <div class="matrix-cell-detailed matrix-media-insignificante">
+                        <strong>ZONA MEDIA INSIGNIFICANTE / PROBABLE</strong><br>(4)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-menor-probable">
+                        <strong>ZONA ALTA MENOR / PROBABLE</strong><br>(8)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-moderado">
+                        <strong>ZONA ALTA MODERADO / PROBABLE</strong><br>(12)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-mayor-probable">
+                        <strong>ZONA INACEPTABLE MAYOR / PROBABLE</strong><br>(16)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-extremo-probable">
+                        <strong>ZONA INACEPTABLE EXTREMO / PROBABLE</strong><br>(20)
+                    </div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label-cell"></div>
+                    <div class="matrix-label-cell"><strong>C (Posible)</strong></div>
+                    <div class="matrix-label-cell"><strong>3</strong></div>
+                    <div class="matrix-cell-detailed matrix-tolerable-insignificante">
+                        <strong>ZONA TOLERABLE INSIGNIFICANTE / POSIBLE</strong><br>(3)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-media-menor">
+                        <strong>ZONA MEDIA MENOR / POSIBLE</strong><br>(6)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-moderado-posible">
+                        <strong>ZONA ALTA MODERADO / POSIBLE</strong><br>(9)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-mayor-posible">
+                        <strong>ZONA INACEPTABLE MAYOR / POSIBLE</strong><br>(12)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-extremo-posible">
+                        <strong>ZONA INACEPTABLE EXTREMO / POSIBLE</strong><br>(15)
+                    </div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label-cell"></div>
+                    <div class="matrix-label-cell"><strong>D (Improbable)</strong></div>
+                    <div class="matrix-label-cell"><strong>2</strong></div>
+                    <div class="matrix-cell-detailed matrix-tolerable-insignificante-improbable">
+                        <strong>ZONA TOLERABLE INSIGNIFICANTE / IMPROBABLE</strong><br>(2)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-tolerable-menor">
+                        <strong>ZONA TOLERABLE MENOR / IMPROBABLE</strong><br>(4)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-media-moderado">
+                        <strong>ZONA MEDIA MODERADO / IMPROBABLE</strong><br>(6)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-mayor">
+                        <strong>ZONA ALTA MAYOR / IMPROBABLE</strong><br>(8)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-inaceptable-extremo-improbable">
+                        <strong>ZONA INACEPTABLE EXTREMO / IMPROBABLE</strong><br>(10)
+                    </div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label-cell"></div>
+                    <div class="matrix-label-cell"><strong>E (Raro)</strong></div>
+                    <div class="matrix-label-cell"><strong>1</strong></div>
+                    <div class="matrix-cell-detailed matrix-tolerable-insignificante-raro">
+                        <strong>ZONA TOLERABLE INSIGNIFICANTE / RARO</strong><br>(1)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-tolerable-menor-raro">
+                        <strong>ZONA TOLERABLE MENOR / RARO</strong><br>(2)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-media-moderado-raro">
+                        <strong>ZONA MEDIA MODERADO / RARO</strong><br>(3)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-mayor-raro">
+                        <strong>ZONA ALTA MAYOR / RARO</strong><br>(4)
+                    </div>
+                    <div class="matrix-cell-detailed matrix-alta-extremo-raro">
+                        <strong>ZONA ALTA EXTREMO / RARO</strong><br>(5)
+                    </div>
+                </div>
+
+                <div class="matrix-row matrix-footer-row">
+                    <div class="matrix-label-cell" style="grid-column: 1 / 4;"><strong>VALOR</strong></div>
+                    <div class="matrix-label-cell"><strong>INSIGNIFICANTE<br>1</strong></div>
+                    <div class="matrix-label-cell"><strong>MENOR<br>2</strong></div>
+                    <div class="matrix-label-cell"><strong>MODERADO<br>3</strong></div>
+                    <div class="matrix-label-cell"><strong>MAYOR<br>4</strong></div>
+                    <div class="matrix-label-cell"><strong>EXTREMO<br>5</strong></div>
+                </div>
+
+                <div class="matrix-row matrix-footer-row">
+                    <div class="matrix-label-cell" style="grid-column: 1 / 9; text-align: center; font-size: 1.2em;">
+                        <strong>IMPACTO</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="alert alert-success">
+            <strong>✓ Progreso:</strong> Una vez evaluados todos los riesgos, continúe con la definición de controles.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        initializeData();
+        cargarSelectRiesgos();
+        mostrarEvaluaciones();
+    </script>
+</body>
+</html>

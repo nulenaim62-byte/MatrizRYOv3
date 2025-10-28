@@ -1,0 +1,296 @@
+{
+  "infoOrganizacion": {
+    "nombre": "DigoN",
+    "eslogan": "🛡️ Defensas naturales en cada mordida",
+    "sector": "Pyme - Sector Alimenticio Natural",
+    "ubicacion": "Barranquilla, Colombia",
+    "fundacion": "2023",
+    "empleados": "20",
+    "responsable": "Gerente General - DigoN",
+    "descripcion": "Empresa innovadora colombiana dedicada a la elaboración de gomitas naturales que fortalecen el sistema inmunológico de forma deliciosa y saludable."
+  },
+  "procesos": [
+    {
+      "id": "proc001",
+      "nombre": "Producción y Control de Calidad",
+      "justificacion": "Es el proceso central de DigoN que garantiza la elaboración de gomitas naturales con los más altos estándares. Incluye preparación de mezclas, control de temperatura, moldeado, refrigeración y empaque. La calidad del producto final depende directamente de este proceso, impactando la satisfacción del cliente y la reputación de la marca.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "proc002",
+      "nombre": "Abastecimiento y Compras",
+      "justificacion": "Proceso crítico que asegura el suministro constante de materias primas naturales (miel, limón, jengibre, ajo, cebolla, frutas) y empaques biodegradables. La selección de proveedores locales y el control de inventarios son fundamentales para mantener la continuidad operativa y el compromiso con la sostenibilidad.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "proc003",
+      "nombre": "Comercialización y Ventas",
+      "justificacion": "Proceso clave para el crecimiento y posicionamiento de DigoN en el mercado. Incluye gestión de puntos de venta, marketing digital, redes sociales, ferias saludables y alianzas comerciales. Es fundamental para alcanzar la visión de ser líder en Latinoamérica para 2030.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    }
+  ],
+  "riesgos": [
+    {
+      "id": "risk001",
+      "procesoId": "proc001",
+      "tipo": "riesgo",
+      "descripcion": "Contaminación microbiológica durante el proceso de producción que afecte la calidad e inocuidad de las gomitas",
+      "causas": "Falta de higiene en equipos, manipulación inadecuada por personal, control de temperatura insuficiente, contaminación cruzada en áreas de producción, o uso de materias primas contaminadas",
+      "consecuencias": "Retiro de productos del mercado, intoxicaciones alimentarias en consumidores, pérdida de confianza en la marca, sanciones del INVIMA, demandas legales, cierre temporal de operaciones y daño irreparable a la reputación de DigoN",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "risk002",
+      "procesoId": "proc001",
+      "tipo": "oportunidad",
+      "descripcion": "Certificación en Buenas Prácticas de Manufactura (BPM) e ISO 22000 que diferencie a DigoN en el mercado",
+      "causas": "Implementación exitosa de sistemas de gestión de calidad, inversión en capacitación del personal, mejora continua de procesos, auditorías internas efectivas y compromiso de la dirección con la excelencia",
+      "consecuencias": "Mayor confianza de consumidores y distribuidores, acceso a nuevos mercados y canales premium, posibilidad de exportación, incremento en ventas, diferenciación competitiva y fortalecimiento de la imagen de marca profesional",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "risk003",
+      "procesoId": "proc002",
+      "tipo": "riesgo",
+      "descripcion": "Desabastecimiento de materias primas naturales clave (miel, jengibre, ajo) por fluctuaciones de precio o escasez estacional",
+      "causas": "Dependencia de pocos proveedores, variaciones climáticas que afecten cosechas, incremento súbito de demanda en el mercado, problemas logísticos de transporte, o falta de contratos a largo plazo con productores locales",
+      "consecuencias": "Interrupción de la producción, incumplimiento de pedidos a clientes, incremento de costos operativos, pérdida de ventas, necesidad de buscar proveedores alternativos de menor calidad, y afectación de la promesa de valor de productos 100% naturales",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "risk004",
+      "procesoId": "proc002",
+      "tipo": "oportunidad",
+      "descripcion": "Alianzas estratégicas con cooperativas de productores locales para asegurar suministro sostenible y fortalecer la cadena de valor",
+      "causas": "Compromiso de DigoN con la sostenibilidad, interés de productores locales en canales de comercialización estables, programas gubernamentales de apoyo al agro, tendencia de consumo responsable y economía circular",
+      "consecuencias": "Garantía de suministro a precios estables, mejora en la trazabilidad de ingredientes, fortalecimiento de la historia de marca sostenible, reducción de huella de carbono, apoyo a comunidades locales, y posibilidad de marketing basado en impacto social positivo",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "risk005",
+      "procesoId": "proc003",
+      "tipo": "riesgo",
+      "descripcion": "Baja penetración de mercado y reconocimiento de marca frente a competidores establecidos en el sector de suplementos",
+      "causas": "Presupuesto limitado de marketing, bajo reconocimiento de marca nueva (2023), competencia de grandes empresas farmacéuticas y de suplementos, dificultad para acceder a canales de distribución masivos, y dependencia alta del marketing digital",
+      "consecuencias": "Ventas por debajo de proyecciones, dificultad para alcanzar punto de equilibrio, problemas de flujo de caja, imposibilidad de crecer y escalar operaciones, pérdida de inversión inicial, y riesgo de cierre del negocio antes de consolidarse",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "risk006",
+      "procesoId": "proc003",
+      "tipo": "oportunidad",
+      "descripcion": "Expansión a mercados digitales y e-commerce aprovechando la tendencia creciente de consumo saludable post-pandemia",
+      "causas": "Aumento de compras online de productos de salud, mayor conciencia sobre inmunidad y bienestar, crecimiento de marketplaces especializados en productos naturales, influencers de vida saludable, y facilidad de segmentación digital",
+      "consecuencias": "Acceso a mercados nacionales e internacionales sin inversión en puntos físicos, reducción de costos de distribución, escalabilidad rápida del negocio, recopilación de datos de clientes para marketing personalizado, y posicionamiento como marca digital innovadora en el sector natural",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    }
+  ],
+  "evaluaciones": [
+    {
+      "id": "eval001",
+      "riesgoId": "risk001",
+      "probabilidadBruta": 3,
+      "impactoBruto": 3,
+      "nivelBruto": "Alto",
+      "colorBruto": "rojo",
+      "valorBruto": 9,
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "eval002",
+      "riesgoId": "risk002",
+      "probabilidadBruta": 3,
+      "impactoBruto": 3,
+      "nivelBruto": "Alta",
+      "colorBruto": "naranja",
+      "valorBruto": 9,
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "eval003",
+      "riesgoId": "risk003",
+      "probabilidadBruta": 4,
+      "impactoBruto": 2,
+      "nivelBruto": "Medio",
+      "colorBruto": "amarillo",
+      "valorBruto": 8,
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "eval004",
+      "riesgoId": "risk004",
+      "probabilidadBruta": 3,
+      "impactoBruto": 3,
+      "nivelBruto": "Alta",
+      "colorBruto": "naranja",
+      "valorBruto": 9,
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "eval005",
+      "riesgoId": "risk005",
+      "probabilidadBruta": 4,
+      "impactoBruto": 3,
+      "nivelBruto": "Alto",
+      "colorBruto": "rojo",
+      "valorBruto": 12,
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "eval006",
+      "riesgoId": "risk006",
+      "probabilidadBruta": 5,
+      "impactoBruto": 3,
+      "nivelBruto": "Alta",
+      "colorBruto": "naranja",
+      "valorBruto": 15,
+      "fecha": "2024-10-24T18:30:00.000Z"
+    }
+  ],
+  "controles": [
+    {
+      "id": "ctrl001",
+      "riesgoId": "risk001",
+      "tipo": "preventivo",
+      "descripcion": "Implementación de Procedimientos Operativos Estandarizados de Saneamiento (POES) con protocolos de limpieza y desinfección de equipos, superficies y utensilios antes, durante y después de la producción",
+      "responsable": "Jefe de Producción",
+      "evidencia": "Registros diarios de limpieza y desinfección, listas de verificación firmadas, fotografías de áreas limpias, certificados de capacitación del personal en higiene alimentaria",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl002",
+      "riesgoId": "risk001",
+      "tipo": "detectivo",
+      "descripcion": "Análisis microbiológicos periódicos de producto terminado y superficies de contacto realizados por laboratorio externo certificado cada 15 días",
+      "responsable": "Coordinador de Calidad",
+      "evidencia": "Informes de laboratorio con resultados de análisis microbiológicos, certificados de acreditación del laboratorio, plan de muestreo documentado, acciones correctivas ante resultados no conformes",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl003",
+      "riesgoId": "risk001",
+      "tipo": "correctivo",
+      "descripcion": "Plan de retiro de producto del mercado con trazabilidad completa de lotes y protocolo de comunicación a clientes y autoridades sanitarias en caso de detección de contaminación",
+      "responsable": "Gerente General",
+      "evidencia": "Procedimiento documentado de retiro de producto, sistema de trazabilidad de lotes implementado, simulacros de retiro realizados, contactos actualizados de clientes y distribuidores",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl004",
+      "riesgoId": "risk003",
+      "tipo": "preventivo",
+      "descripcion": "Contratos de suministro a 6 meses con al menos 3 proveedores alternativos por cada materia prima crítica, incluyendo cláusulas de precio y volumen garantizado",
+      "responsable": "Coordinador de Compras",
+      "evidencia": "Contratos firmados con proveedores, base de datos actualizada de proveedores alternativos calificados, evaluaciones de proveedores, actas de negociación",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl005",
+      "riesgoId": "risk003",
+      "tipo": "preventivo",
+      "descripcion": "Mantenimiento de stock de seguridad equivalente a 30 días de producción para materias primas críticas con control de rotación FIFO",
+      "responsable": "Coordinador de Compras",
+      "evidencia": "Reportes de inventario mensual, kardex de materias primas, alertas automáticas de punto de reorden, auditorías de inventario físico vs sistema",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl006",
+      "riesgoId": "risk005",
+      "tipo": "preventivo",
+      "descripcion": "Plan de marketing digital 360° con presencia activa en Instagram, Facebook, TikTok y WhatsApp Business, incluyendo contenido educativo sobre beneficios de ingredientes naturales y testimonios de clientes",
+      "responsable": "Director Comercial",
+      "evidencia": "Calendario de contenidos mensual, métricas de engagement y alcance, número de seguidores y crecimiento, conversiones de redes a ventas, inversión publicitaria y ROI",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl007",
+      "riesgoId": "risk005",
+      "tipo": "preventivo",
+      "descripcion": "Alianzas estratégicas con tiendas naturistas, gimnasios, farmacias independientes y participación en ferias de salud y bienestar para aumentar visibilidad de marca",
+      "responsable": "Director Comercial",
+      "evidencia": "Contratos de distribución firmados, listado de puntos de venta activos, fotografías de producto en exhibición, reportes de ventas por canal, cronograma de ferias y eventos",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl008",
+      "riesgoId": "risk002",
+      "tipo": "preventivo",
+      "descripcion": "Diseño e implementación de un plan de certificación en Buenas Prácticas de Manufactura (BPM), incluyendo auditorías internas trimestrales y revisión de procedimientos operativos.",
+      "responsable": "Coordinador de Calidad",
+      "evidencia": "Cronograma de auditorías internas, informes de hallazgos, plan de acción y seguimiento, manual de calidad actualizado y registros de revisión por la dirección.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl009",
+      "riesgoId": "risk002",
+      "tipo": "detectivo",
+      "descripcion": "Evaluación periódica del cumplimiento de requisitos de calidad e inocuidad alimentaria mediante consultorías externas especializadas.",
+      "responsable": "Gerente General",
+      "evidencia": "Informes de consultor externo, listas de verificación de cumplimiento, registros de observaciones y certificados de avance del proceso de certificación.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl010",
+      "riesgoId": "risk004",
+      "tipo": "preventivo",
+      "descripcion": "Programa de fortalecimiento de relaciones con cooperativas de productores locales mediante convenios de colaboración y visitas técnicas anuales para asegurar prácticas sostenibles.",
+      "responsable": "Coordinador de Compras",
+      "evidencia": "Convenios firmados, actas de reuniones con productores, informes de visitas técnicas, fotografías de campo y reportes de sostenibilidad.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl011",
+      "riesgoId": "risk004",
+      "tipo": "detectivo",
+      "descripcion": "Monitoreo semestral de precios, volúmenes y cumplimiento de entrega de materias primas por parte de cooperativas asociadas.",
+      "responsable": "Analista de Abastecimiento",
+      "evidencia": "Reportes comparativos de precios, registros de entregas puntuales, evaluaciones de desempeño de proveedores y gráficos de tendencias de suministro.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl012",
+      "riesgoId": "risk006",
+      "tipo": "preventivo",
+      "descripcion": "Implementación de una plataforma de e-commerce propia con pasarela de pagos segura y módulo de seguimiento de pedidos.",
+      "responsable": "Director Comercial",
+      "evidencia": "Capturas de la tienda online activa, pruebas de funcionalidad de carrito y pago, reportes de tráfico web, tasa de conversión y satisfacción del cliente digital.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl013",
+      "riesgoId": "risk006",
+      "tipo": "detectivo",
+      "descripcion": "Análisis mensual de desempeño de campañas digitales mediante herramientas de analítica web y CRM para ajustar estrategias de ventas online.",
+      "responsable": "Analista de Marketing Digital",
+      "evidencia": "Reportes mensuales de métricas (CTR, ROI, CAC, tasa de conversión), dashboards de analítica web y registros de acciones correctivas de marketing.",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl014",
+      "riesgoId": "risk002",
+      "tipo": "preventivo",
+      "descripcion": "Plan de implementación ISO 22000 con consultora especializada y cronograma de 12 meses",
+      "responsable": "Gerente General",
+      "evidencia": "Contrato con consultora, cronograma aprobado, actas de reuniones mensuales, informes de avance y presupuesto asignado",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl015",
+      "riesgoId": "risk004",
+      "tipo": "preventivo",
+      "descripcion": "Programa de desarrollo de proveedores con cooperativas locales incluyendo capacitación y asistencia técnica",
+      "responsable": "Coordinador de Compras",
+      "evidencia": "Convenios firmados, registros de capacitaciones, informes de asistencia técnica, métricas de calidad de proveedores",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    },
+    {
+      "id": "ctrl016",
+      "riesgoId": "risk006",
+      "tipo": "preventivo",
+      "descripcion": "Plan de marketing digital y e-commerce con KPIs mensuales y presupuesto asignado",
+      "responsable": "Director Comercial",
+      "evidencia": "Estrategia digital documentada, métricas de ventas online, informes de ROI de campañas, tasas de conversión",
+      "fecha": "2024-10-24T18:30:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigoN - Clasificación de Controles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="assets/logo.png" alt="Logo DigoN" class="logo">
+            <h1>🍯 DigoN - Clasificación de Controles</h1>
+            <p class="subtitle">🛡️ Etapa 5: Definición de Controles y Etapa 7: Evidencias</p>
+        </header>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-btn">Dashboard</a>
+            <a href="Riesgos.html" class="nav-btn">Riesgos</a>
+            <a href="TabEvaluacion.html" class="nav-btn">Evaluación</a>
+            <a href="clasificacionControles.html" class="nav-btn">Controles</a>
+            <a href="CriteriosImpactos.html" class="nav-btn">Criterios</a>
+            <a href="MatrizFinal.html" class="nav-btn">Matriz Final</a>
+        </nav>
+
+        <section class="form-section">
+            <h2>Tipos de Controles</h2>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <h3>🔒 Controles Preventivos</h3>
+                    <p><strong>Objetivo:</strong> Evitar que el riesgo ocurra.</p>
+                    <p><strong>Ejemplos:</strong></p>
+                    <ul>
+                        <li>Políticas y procedimientos</li>
+                        <li>Capacitación del personal</li>
+                        <li>Segregación de funciones</li>
+                        <li>Controles de acceso</li>
+                        <li>Mantenimiento preventivo</li>
+                    </ul>
+                </div>
+                
+                <div class="criteria-card">
+                    <h3>🔍 Controles Detectivos</h3>
+                    <p><strong>Objetivo:</strong> Identificar cuando el riesgo ha ocurrido.</p>
+                    <p><strong>Ejemplos:</strong></p>
+                    <ul>
+                        <li>Auditorías internas</li>
+                        <li>Revisiones periódicas</li>
+                        <li>Monitoreo de indicadores</li>
+                        <li>Sistemas de alarma</li>
+                        <li>Conciliaciones</li>
+                    </ul>
+                </div>
+                
+                <div class="criteria-card">
+                    <h3>🔧 Controles Correctivos</h3>
+                    <p><strong>Objetivo:</strong> Corregir o minimizar el impacto después de que ocurra.</p>
+                    <p><strong>Ejemplos:</strong></p>
+                    <ul>
+                        <li>Planes de contingencia</li>
+                        <li>Respaldos de información</li>
+                        <li>Seguros</li>
+                        <li>Planes de recuperación</li>
+                        <li>Acciones correctivas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="form-header" onclick="toggleFormSection('formControles')">
+                <h2>Etapa 5 y 7: Definir Controles y Evidencias</h2>
+                <span class="toggle-icon" id="formControlesIcon">▼</span>
+            </div>
+            <div class="form-content" id="formControles">
+                <div class="info-box">
+                    <strong>Instrucciones:</strong> Para cada riesgo u oportunidad evaluado, defina los controles que se implementarán para gestionarlo.
+                    Indique también cómo se demostrará que el control está funcionando (evidencias).
+                </div>
+                
+                <div class="form-group">
+                    <label for="riesgoSelectControl">Seleccione el Riesgo u Oportunidad:</label>
+                    <select id="riesgoSelectControl">
+                        <option value="">Seleccione un riesgo u oportunidad</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipoControl">Tipo de Control:</label>
+                    <select id="tipoControl">
+                        <option value="preventivo">Preventivo</option>
+                        <option value="detectivo">Detectivo</option>
+                        <option value="correctivo">Correctivo</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcionControl">Descripción del Control:</label>
+                    <textarea id="descripcionControl" placeholder="Describa el control que se implementará para mitigar el riesgo..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="responsableControl">Responsable del Control:</label>
+                    <input type="text" id="responsableControl" placeholder="Ej: Gerente de Operaciones">
+                </div>
+                
+                <div class="form-group">
+                    <label for="evidenciaControl">Evidencia del Control (Etapa 7):</label>
+                    <textarea id="evidenciaControl" placeholder="¿Cómo se demuestra que el control está funcionando? Ej: Registros, reportes, auditorías..."></textarea>
+                </div>
+                
+                <button class="btn" onclick="agregarControl()">➕ Agregar Control</button>
+                
+                <h3>Controles Registrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Proceso</th>
+                            <th>Tipo R/O</th>
+                            <th>Descripción R/O</th>
+                            <th>Tipo Control</th>
+                            <th>Descripción Control</th>
+                            <th>Responsable</th>
+                            <th>Evidencia</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="controlesTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="alert alert-success">
+            <strong>✓ Progreso:</strong> Una vez definidos los controles, el sistema calculará automáticamente el riesgo residual en la matriz final.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        initializeData();
+        cargarSelectRiesgos();
+        const select = document.getElementById('riesgoSelectControl');
+        if (select) {
+            select.innerHTML = '<option value="">Seleccione un riesgo u oportunidad</option>';
+            riskData.riesgos.forEach(riesgo => {
+                const proceso = riskData.procesos.find(p => p.id === riesgo.procesoId);
+                const option = document.createElement('option');
+                option.value = riesgo.id;
+                option.textContent = `${proceso ? proceso.nombre : 'N/A'} - ${riesgo.descripcion.substring(0, 50)}...`;
+                select.appendChild(option);
+            });
+        }
+        mostrarControles();
+    </script>
+</body>
+</html>
